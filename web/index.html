@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北京体育赛事</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>北京体育赛事</h1>
+    <span id="summary">加载中…</span>
+    <div class="legend" aria-label="日期颜色说明">
+      <span><i class="swatch swatch-today"></i>今天（含进行中）</span>
+      <span><i class="swatch swatch-upcoming"></i>未来 30 天内开始</span>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="赛事筛选">
+    <input id="keyword" type="search" placeholder="搜索赛事名、项目、场馆、主办方…" aria-label="关键词">
+    <select id="level" aria-label="赛事级别">
+      <option value="">全部级别</option>
+    </select>
+    <select id="status" aria-label="赛事状态">
+      <option value="">全部状态</option>
+    </select>
+    <select id="sport" aria-label="运动项目">
+      <option value="">全部项目</option>
+    </select>
+    <label class="toggle">
+      <input id="show-ignored" type="checkbox">
+      显示已忽略
+    </label>
+    <select id="sort" aria-label="排序方式">
+      <option value="date_desc">开始日期降序</option>
+      <option value="date_asc">开始日期升序</option>
+      <option value="name_asc">赛事名排序</option>
+      <option value="scale_desc">赛事规模降序</option>
+    </select>
+    <button id="reset" type="button">重置</button>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>赛事名</th>
+          <th>开始日期</th>
+          <th>结束日期</th>
+          <th>运动项目</th>
+          <th>赛事种类</th>
+          <th>赛事级别</th>
+          <th>赛事规模</th>
+          <th>详情</th>
+        </tr>
+      </thead>
+      <tbody id="events-body">
+        <tr><td colspan="8">加载中…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="pagination" aria-label="分页">
+    <button id="prev-page" type="button">上一页</button>
+    <span id="page-info">第 0 / 0 页</span>
+    <button id="next-page" type="button">下一页</button>
+    <label>
+      每页
+      <select id="page-size">
+        <option value="20">20</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+      </select>
+      条
+    </label>
+  </section>
+
+  <dialog id="detail-dialog">
+    <form method="dialog" class="dialog-close">
+      <button type="submit">关闭</button>
+    </form>
+    <h2 id="detail-title">赛事详情</h2>
+    <dl id="detail-meta" class="detail-meta"></dl>
+    <section>
+      <h3>赛事简介</h3>
+      <div id="detail-intro" class="text-block"></div>
+    </section>
+    <section>
+      <h3>竞赛规程</h3>
+      <div id="detail-rules" class="text-block"></div>
+    </section>
+    <div class="detail-actions">
+      <a id="detail-source" target="_blank" rel="noopener noreferrer">打开源站页面</a>
+      <button id="ignore-event" type="button">忽略此条</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
